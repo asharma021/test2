@@ -1,1 +1,1 @@
-Yes, it only runs in Dev. The job is limited to the development branch and only starts when EL_ORACLE_TARGET_ENABLED=true is set. It isn’t created on test or prod, even after a merge. The variables are dev-scoped too.
+That makes sense, thanks Josh. I checked, and those DEV groups did come in with Umair’s commits. I’ll ask him to point cbma_claims and foreignproducer at prod, replacing the earlier entries, and to remove the dev ITDS group. Once that’s merged, I’ll drop the exclusion from my MR.
