@@ -1,1 +1,1 @@
-Good morning Josh. Agreed with what you said yesterday: the dev ITDS group should come out, and cbma_claims and foreignproducer should point at prod, replacing the earlier entries. The right fix is in tables.yml, and then the tag exclusion on the prod job won’t be needed. I’ll move forward with this: I’ll ask Umair to update tables.yml, and once it’s merged I’ll remove the exclusion from the CI file. Let me know if you’d rather I make the tables.yml change myself.
+
