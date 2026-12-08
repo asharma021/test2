@@ -1,37 +1,17 @@
-Promote development to test: prod_mirror duplicate fix, re-enable VW_FACT_SOT_FST_RETURNS
+Hi Umair, welcome back! Quick briefing on tables.yml changes while you were out (Josh and Yves approved them):
 
+1. What I changed (MR !52, dev only so far)
+The prod mirror refuses to run if the same target table is defined twice, and it was blocked by 9 duplicates. So I commented out (nothing deleted, index specs kept):
 
-## What & why
+the permit_application address_details entry, which wrote to the same table as the imdata one (kept imdata);
+8 entries in the source: DEV foreignproducer group that write the same tables as the prod foreignproducer group.
 
-Promotes the latest development changes to test:
-- Duplicate-target fix in postgres tables.yml (MR !52): prod_mirror stops when two entries write
-  the same target table. This unblocks the weekly test mirror (#73220 failed after 40s).
-  Approved by Josh and Yves.
-- Re-enables VW_FACT_SOT_FST_RETURNS in the Oracle E&L (DI-4653), now that the view's
-  ORA-01841 issue is fixed. Oracle E&L runs only in prod, so no effect in test.
-- Other development changes since the last promotion, including the dbt package-lock pin
-  to the internal mirrors.
+2. Temporary CI skip in prod
+The prod Postgres job skips tag:itds tag:cbma_claims tag:foreignproducer and the 3 workflows792026 tables, because prod has no DEV source settings.
 
-## Type of change
+3. What Josh would like you to update in tables.yml
 
-- [x] dbt models / macros / tests / seeds
-- [x] Extract/load (`src/extract_load/`, `tables.yml`)
-- [ ] CI/CD, tooling, or developer setup
-- [ ] Reference Data Update
-- [ ] Documentation only
-
-## Data impact
-
-- Models / sources affected: postgres tables.yml (duplicate entries commented out; prod load
-  unchanged), oracle tables.yml (VW_FACT_SOT_FST_RETURNS loads again in prod).
-- Needs a full refresh after merge (`dbt_load_mode=full`)? no for dbt; a one-time full-refresh
-  prod_mirror will be run on test.
-- Grain, key, or column renames that affect downstream consumers? no
-- Validation: on test, run prod_mirror (full refresh), then the dbt build with refresh_ref_data=true.
-  Same steps passed on dev (pipeline #73126).
-
-## Checklist
-
-- [ ] `uv run pre-commit run` passes: covered by development pipelines
-- [ ] `uv run pyright` passes: N/A for our changes
-- [ ] `uv run bl evaluate` reviewed: N/A for our changes
+ITDS, cbma_claims, foreignproducer: point them to the prod source, replacing the earlier entries, instead of separate source: DEV groups.
+Naming: give tables from different schemas their own names (e.g. a schema prefix), so address_details from permit_application and from imdata don’t collide. Check the index names are unique too.
+workflows792026: the 3 tables fail with “does not exist” in the IVV source. Can you check the right schema/database?
+Rule going forward: no two entries can write the same target table, or the mirror stops.
