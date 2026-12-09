@@ -1,17 +1,15 @@
-Hi Umair, welcome back! Quick briefing on tables.yml changes while you were out (Josh and Yves approved them):
+Here are the Jira comments for all 12 tickets. Paste each one into its ticket.
 
-1. What I changed (MR !52, dev only so far)
-The prod mirror refuses to run if the same target table is defined twice, and it was blocked by 9 duplicates. So I commented out (nothing deleted, index specs kept):
+IN PROGRESS
 
-the permit_application address_details entry, which wrote to the same table as the imdata one (kept imdata);
-8 entries in the source: DEV foreignproducer group that write the same tables as the prod foreignproducer group.
+DI-4655, Informix (UCCX) extract/load to prod
 
-2. Temporary CI skip in prod
-The prod Postgres job skips tag:itds tag:cbma_claims tag:foreignproducer and the 3 workflows792026 tables, because prod has no DEV source settings.
+Connection settings from Ben (host thqpipcc.ad.ttb.gov, server thqpipcc_uccx, port 1504, db_cra, user/password) are now in the EL env file. The loader's defaults already match the protocol and driver name. Next: confirm the IBM Informix ODBC driver is installed on the runner (HWPOAAPP05), then a verify-only connection test (row counts only, no load).
 
-3. What Josh would like you to update in tables.yml
+DI-4658, Schedule inputs and weekly mirror validation
 
-ITDS, cbma_claims, foreignproducer: point them to the prod source, replacing the earlier entries, instead of separate source: DEV groups.
-Naming: give tables from different schemas their own names (e.g. a schema prefix), so address_details from permit_application and from imdata don’t collide. Check the index names are unique too.
-workflows792026: the 3 tables fail with “does not exist” in the IVV source. Can you check the right schema/database?
-Rule going forward: no two entries can write the same target table, or the mirror stops.
+Root cause found: the dev/test weekly mirror schedules used pipeline variables, but the CI now reads inputs, so prod_mirror never ran automatically. Josh updated both schedules to inputs (prod_mirror=true, extract_load_only=true). The mirror was also blocked by duplicate target tables in postgres tables.yml; fixed in MR !52. Dev: one-time full-refresh mirror done; the weekly run now starts prod_mirror automatically. Open items: the dev weekly run hit the 6h timeout (slow merge on the iris_xref tables, shared with Josh); test needs the promotion and a one-time full-refresh mirror.
+
+DI-4668, E/L runbook and PS handoff
+
+Runbook updated: source profiles (IVV / business_layer) and required settings, temporary prod exclusions, CI/CD variable troubleshooting, and the Oracle target load steps. Next: add the mirror schedule/inputs and full-refresh steps, contacts, then review with Josh and PS.
