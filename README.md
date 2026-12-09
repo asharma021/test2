@@ -1,4 +1,1 @@
-
-Dev: working. The weekly schedule now runs prod_mirror on its own, and the full dbt build passes on dev after the mirror.
-Test: the dev → test MR (!__) is waiting for your approval. It has the duplicate-table fix the test mirror needs. Once it's merged, I'll run a one-time full-refresh mirror on test, then the dbt build there.
-Open item: the weekly dev mirror hit the 6-hour limit. A few small iris_xref tables take ~6 minutes each in the step that replaces old rows with the new ones by key; copying the data itself takes under a second. For now we could raise the timeout on prod_mirror or skip those tables. Happy to show you the log if that's easier.
+Makes sense, let's not go past 6 hours. I'll skip the iris_xref tables in the weekly mirror for now (they're only ~1,600 rows each, so dev/test just won't refresh them weekly), and look at the slow merge separately. Thanks for the heads-up on the runner, I'll check this morning's prod run and rerun if it didn't go.
