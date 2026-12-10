@@ -1,3 +1,6 @@
+
+Mirror on upstream cursor (updated with development) and skip tables missing in prod
+
 ## What & why
 
 Josh's mirror changes (7e0545b2), updated with the latest development, plus one addition he asked for.
