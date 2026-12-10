@@ -1,1 +1,1 @@
-Makes sense, let's not go past 6 hours. I'll skip the iris_xref tables in the weekly mirror for now (they're only ~1,600 rows each, so dev/test just won't refresh them weekly), and look at the slow merge separately. Thanks for the heads-up on the runner, I'll check this morning's prod run and rerun if it didn't go.
+tag:itds tag:cbma_claims tag:foreignproducer
