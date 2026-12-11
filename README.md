@@ -1,2 +1,1 @@
-Remove-Item Env:ORACLE_CLIENT_BIN_DIR -ErrorAction SilentlyContinue
-Remove-Item Env:EL_ENV_FILE -ErrorAction SilentlyContinue
+uv run python -c "import oracledb; oracledb.connect(user='test', password='test', dsn='prddb3.ad.ttb.gov:1534/TTBPRODDW')"
