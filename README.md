@@ -1,10 +1,7 @@
-===== DI-4658 =====
-Update: incremental run passed for the 2 IRIS tables (pipeline #74287): iris_fet_trans_histories 1,242 rows, iris_trade_names_mv 69,622 rows, 0 errors. Dev part complete.
-Follow-ups:
-- The incremental merge into dev is slow (~20 min per table, almost all in the merge step). Looking into it.
-- iris_trade_names_mv: 69,622 new rows replaced 136,796 existing rows, so the key (indsty_mbr_id, trade_name_id, trade_name_add_date) looks non-unique. Asked Josh/Yves to confirm the key.
-- vw_operlrptcells is full-refresh only (~1 hour per load). Asked Josh whether to keep it out of the nightly run.
-Next: repeat on test.
+Thanks Ben, that explains the 12/15 run. Today's 4 AM run did start, and SQL Server loaded fine.
 
-===== DI-4660 =====
-Update: merged to development and tested. The daily schedule run on the merged code (#74286) passed fully green, and the incremental mirror run (#74287) passed. Sent Josh a summary to review the cli.py part before promotion to test/prod. Moving to In Review.
+One new issue from today's run (#74295): the Oracle load failed on all 163 tables. ORACLE_CLIENT_BIN_DIR in the shared prod env file is set to the laptop path again (C:\Program Files\Oracle\instantclient_23_26). On python-app05 it needs to be D:\Oracle\product\21.0.0\client_1\bin. Can you change it back? Then I'll retry the Oracle job.
+
+I'm also adding the server path straight into the CI job, so this can't break prod again. For laptop testing, that setting should go in a personal env file, not the shared one.
+
+Thanks for checking the Informix password too!
