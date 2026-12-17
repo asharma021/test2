@@ -1,1 +1,1 @@
-Good catch - the log shows GitLab couldn't kill the process at the 6h mark ("handle is invalid"), so it likely kept running and may have finished. I'll check the state table in test to confirm which tables completed, and ask Ben if anything's still running on app05. Going forward I'll set a longer timeout on prod_mirror (e.g. 10h).
+iris_fet_trans_histories iris_trade_names_mv vw_operlrptcells
