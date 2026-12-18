@@ -1,4 +1,6 @@
+Hi Belachew,
 
-Sounds good. The prod schedule is extract_load_only, so the dbt work won't run there. I'll merge !72 when no prod pipeline is running, then rerun Oracle on prod to confirm the fix.
+Thank you for passing this along. It really means a lot. I enjoy working with Josh, Yves and the team, and I'm glad the work is helping with the business layer modernization. Looking forward to keeping it going.
 
-For test: I'll add a temporary permitmod mirror schedule like dev's (mirror -> dbt tag:ivv +tag:permitmod, no Oracle push). Nightly OK, or weekly?
+Thanks,
+Aashish
